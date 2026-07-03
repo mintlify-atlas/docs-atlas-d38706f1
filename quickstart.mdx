@@ -1,47 +1,77 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with F1 in 3 Steps"
+sidebarTitle: "Quickstart"
+description: "Launch your first AI coding agent with F1 in under two minutes — open the CLI Hub, pick an agent, and start coding with Claude Code, Codex, or any other AI CLI."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+F1 is designed to get out of the way and put your AI coding agent in front of you as fast as possible. From a fresh install, you can have Claude Code, Codex, or any other built-in agent running in an embedded terminal in under two minutes — no configuration files, no environment setup, just three keystrokes.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Launch Your First Agent
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Open the CLI Hub">
+    Press `F1` from anywhere in VS Code. The **CLI Hub** panel opens at the bottom of the editor, showing the agent launcher.
 
-    ```bash
-    npm install your-package
-    ```
+    The launcher is a fuzzy-search input — you can type any part of an agent's name or its CLI command to filter the list instantly.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Pick an agent">
+    Type the name of the agent you want to use, or press `CapsLock` to open the full agent selector. F1 ships with 9 built-in agents:
 
-    ```bash
-    your-cli init
-    ```
+    | Agent | Command launched |
+    |-------|-----------------|
+    | **OpenCode** | `opencode` |
+    | **Claude Code** | `claude` |
+    | **Codex CLI** | `codex` |
+    | **Antigravity CLI** | `agy` |
+    | **Kiro CLI** | `kiro-cli` |
+    | **Cursor** | `cursor agent` |
+    | **Grok** | `grok` |
+    | **Kilo Code** | `kilo` |
+    | **Copilot CLI** | `copilot` |
+
+    Select your agent and press `Enter`. F1 spawns a PTY session and connects it to an embedded xterm.js terminal. If the selected CLI is not installed, F1 will detect this and prompt you with the appropriate install command.
+
+    <Note>
+      You can also choose **Custom CLI** from the launcher to run any arbitrary command in the embedded terminal — useful for scripts, local models, or experimental agents not yet in the built-in registry.
+    </Note>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Start coding">
+    The agent is now running in the embedded terminal. Type your prompt directly in the terminal, or press `Shift+F1` to open the **Prompt Composer** for a richer editing experience — with `@`-file mentions, image paste, skill chips, and live spell-marking.
 
-    ```bash
-    your-cli start
-    ```
+    You can open additional agents in new sessions using `Alt++` and switch between them with `Tab` / `Shift+Tab`. Press `Ctrl+\`` (macOS: `` ⌘+` ``) to maximize the panel for a larger workspace.
   </Step>
 </Steps>
 
 <Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+  Before selecting an agent, enable the **Smart + Skills** toggle in the launcher. F1 will build a lightweight code graph of your project (stored in `.f1/map.json` and `.f1/graph.json`) and inject it into the agent's instruction file (`AGENTS.md` or `CLAUDE.md`) before launch. The agent starts already oriented to your codebase and replies **"I am ready for work ✅"** — no manual context-pasting required.
 </Tip>
+
+## Keyboard Shortcuts Reference
+
+| Shortcut | macOS | Windows / Linux | Action |
+|----------|-------|-----------------|--------|
+| `F1` | `F1` | `F1` | Focus the CLI Hub panel |
+| `Ctrl+3` | `Ctrl+3` | `Ctrl+3` | Focus the My Skills panel |
+| `` Ctrl+` `` | `` ⌘+` `` | `` Ctrl+` `` | Maximize / minimize the panel |
+| `Shift+F1` | `Shift+F1` | `Shift+F1` | Open the Prompt Composer |
+| `Alt+F1` | `Alt+F1` | `Alt+F1` | Open the slash-commands palette |
+| `Alt++` | `Alt++` | `Alt++` | Open a new CLI session |
+| `Alt+-` | `Alt+-` | `Alt+-` | Close the current session |
+| `CapsLock` | `CapsLock` | `CapsLock` | Open the CLI selector |
+
+## What's Next
+
+<CardGroup cols={2}>
+  <Card title="Prompt Composer" icon="pen-to-square" href="/cli-hub/prompt-composer">
+    Write richer prompts with `@`-file mentions, image paste, skill chips, multi-language support, and automatic translation to English before sending.
+  </Card>
+  <Card title="My Skills" icon="puzzle-piece" href="/my-skills/overview">
+    Install reusable skill files from the marketplace or create your own `AGENTS.md`, `CLAUDE.md`, and `DESIGN.md` generators to standardize how agents behave across your projects.
+  </Card>
+  <Card title="Smart + Skills" icon="brain" href="/smart-memory/overview">
+    Learn how My Memory builds a `.f1/` project context map and keeps it fresh using git tree-SHA staleness detection so every agent launch is cheaper and faster.
+  </Card>
+  <Card title="Keyboard Shortcuts" icon="keyboard" href="/reference/keybindings">
+    Explore the full keyboard shortcut reference for all CLI Hub, Skills, and in-session commands across macOS, Windows, and Linux.
+  </Card>
+</CardGroup>

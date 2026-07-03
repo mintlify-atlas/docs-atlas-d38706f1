@@ -1,0 +1,193 @@
+---
+title: "F1 Keyboard Shortcuts Reference"
+sidebarTitle: "Keybindings"
+description: "Complete keyboard shortcut reference for F1's CLI Hub and My Skills panels — covering focus, navigation, sessions, tools, and agent selection on macOS, Windows, and Linux."
+---
+
+F1 registers keyboard shortcuts at two levels: **global** shortcuts that work anywhere in VS Code and launch or focus the extension's panels, and **panel-local** shortcuts that are active only when the CLI Hub or My Skills panel has focus. The tables below are organized by context and cover every binding contributed via `package.json` `contributes.keybindings` plus the in-panel keybindings documented in the README.
+
+<Note>
+  `Alt+E` (Focus CLI Panel) and `Alt+CapsLock` (Side Panel toggle) require
+  **Lynx Keymap Pro** (`bastndev.lynx-keymap`) to be installed. Pressing
+  `Alt+CapsLock` without Lynx Keymap Pro triggers an in-editor prompt offering
+  to install it automatically.
+</Note>
+
+## Global Shortcuts
+
+These shortcuts work from any context inside VS Code — you do not need the CLI Hub or My Skills panel to be focused.
+
+<Tabs>
+  <Tab title="macOS">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `F1` | Focus the CLI Hub panel |
+    | `⌘ + 3` | Focus My Skills panel |
+    | `` ⌘ + ` `` | Maximize / Minimize the bottom panel |
+    | `Alt + E` | Focus CLI Panel *(requires Lynx Keymap Pro)* |
+    | `Alt + CapsLock` | Toggle Side Panel (R/L) *(requires Lynx Keymap Pro)* |
+  </Tab>
+  <Tab title="Windows">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `F1` | Focus the CLI Hub panel |
+    | `Ctrl + 3` | Focus My Skills panel |
+    | `` Ctrl + ` `` | Maximize / Minimize the bottom panel |
+    | `Alt + E` | Focus CLI Panel *(requires Lynx Keymap Pro)* |
+    | `Alt + CapsLock` | Toggle Side Panel (R/L) *(requires Lynx Keymap Pro)* |
+  </Tab>
+  <Tab title="Linux">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `F1` | Focus the CLI Hub panel |
+    | `Ctrl + 3` | Focus My Skills panel |
+    | `` Ctrl + ` `` | Maximize / Minimize the bottom panel |
+    | `Alt + E` | Focus CLI Panel *(requires Lynx Keymap Pro)* |
+    | `Alt + CapsLock` | Toggle Side Panel (R/L) *(requires Lynx Keymap Pro)* |
+  </Tab>
+</Tabs>
+
+## CLI Hub Panel Shortcuts
+
+The following shortcuts are active while the CLI Hub panel is focused. They control the built-in tools, session management, agent selection, and voice playback.
+
+### Tools
+
+<Tabs>
+  <Tab title="macOS">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Shift + F1` | Open / Disable Chat filter (Prompt tool) |
+    | `Shift + F2` | Open Translate tool |
+    | `Shift + F3` | Open Status / Use tool |
+    | `Shift + F4` | Open Keymaps tool |
+    | `Alt + F1` | Open Commands tool (slash-command palette) |
+    | `Ctrl + Space` | Toggle chat filter |
+    | `⌘ + Enter` | Execute prompt |
+  </Tab>
+  <Tab title="Windows">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Shift + F1` | Open / Disable Chat filter (Prompt tool) |
+    | `Shift + F2` | Open Translate tool |
+    | `Shift + F3` | Open Status / Use tool |
+    | `Shift + F4` | Open Keymaps tool |
+    | `Alt + F1` | Open Commands tool (slash-command palette) |
+    | `Ctrl + Space` | Toggle chat filter |
+    | `Ctrl + Enter` | Execute prompt |
+  </Tab>
+  <Tab title="Linux">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Shift + F1` | Open / Disable Chat filter (Prompt tool) |
+    | `Shift + F2` | Open Translate tool |
+    | `Shift + F3` | Open Status / Use tool |
+    | `Shift + F4` | Open Keymaps tool |
+    | `Alt + F1` | Open Commands tool (slash-command palette) |
+    | `Ctrl + Space` | Toggle chat filter |
+    | `Ctrl + Enter` | Execute prompt |
+  </Tab>
+</Tabs>
+
+### Session Management
+
+<Tabs>
+  <Tab title="macOS">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Tab` | Next session / Toggle agents palette |
+    | `Shift + Tab` | Previous session |
+    | `Alt + +` | New CLI session |
+    | `Alt + -` | Close current session |
+  </Tab>
+  <Tab title="Windows">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Tab` | Next session / Toggle agents palette |
+    | `Shift + Tab` | Previous session |
+    | `Alt + +` | New CLI session |
+    | `Alt + -` | Close current session |
+  </Tab>
+  <Tab title="Linux">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Tab` | Next session / Toggle agents palette |
+    | `Shift + Tab` | Previous session |
+    | `Alt + +` | New CLI session |
+    | `Alt + -` | Close current session |
+  </Tab>
+</Tabs>
+
+### Agent Selection
+
+<Tabs>
+  <Tab title="macOS">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `CapsLock` | Open CLI selector |
+    | `1` – `9` | Open agent 1–9 (alt or toggle active) |
+    | `Escape` | Close agents palette |
+  </Tab>
+  <Tab title="Windows">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `CapsLock` | Open CLI selector |
+    | `1` – `9` | Open agent 1–9 (alt or toggle active) |
+    | `Escape` | Close agents palette |
+  </Tab>
+  <Tab title="Linux">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `CapsLock` | Open CLI selector |
+    | `1` – `9` | Open agent 1–9 (alt or toggle active) |
+    | `Escape` | Close agents palette |
+  </Tab>
+</Tabs>
+
+### Voice
+
+<Tabs>
+  <Tab title="macOS">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Space` | Play / Pause Listen (read-aloud voice) |
+  </Tab>
+  <Tab title="Windows">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Space` | Play / Pause Listen (read-aloud voice) |
+  </Tab>
+  <Tab title="Linux">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Space` | Play / Pause Listen (read-aloud voice) |
+  </Tab>
+</Tabs>
+
+## My Skills Panel Shortcuts
+
+These shortcuts are active while the My Skills panel (activity bar) is focused and navigate between its three tabs.
+
+<Tabs>
+  <Tab title="macOS">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Alt + 1` | Go to Create tab |
+    | `Alt + 2` | Go to Install tab |
+    | `Alt + 3` | Go to Local tab |
+  </Tab>
+  <Tab title="Windows">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Alt + 1` | Go to Create tab |
+    | `Alt + 2` | Go to Install tab |
+    | `Alt + 3` | Go to Local tab |
+  </Tab>
+  <Tab title="Linux">
+    | Shortcut | Action |
+    | :------- | :----- |
+    | `Alt + 1` | Go to Create tab |
+    | `Alt + 2` | Go to Install tab |
+    | `Alt + 3` | Go to Local tab |
+  </Tab>
+</Tabs>

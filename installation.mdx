@@ -1,0 +1,96 @@
+---
+title: "Install F1 in VS Code"
+sidebarTitle: "Installation"
+description: "Install the F1 AI CLI Hub extension in VS Code using Quick Open, the Extensions view, or the command line with the vsce tool."
+---
+
+F1 is published to the VS Code Marketplace under publisher `bastndev` with extension ID `bastndev.f1`. You can install it in under a minute using Quick Open or the Extensions view — no additional setup or configuration is needed.
+
+## Prerequisites
+
+F1 requires **VS Code 1.75.0 or later**. The extension works on macOS, Windows, and Linux without any additional runtime dependencies.
+
+## Installation Methods
+
+<Tabs>
+  <Tab title="Quick Open">
+    The fastest way to install F1 is through VS Code's Quick Open command palette.
+
+    <Steps>
+      <Step title="Open Quick Open">
+        Press the Quick Open shortcut for your operating system:
+
+        - **macOS** — `⌘P`
+        - **Windows** — `Ctrl+P`
+        - **Linux** — `Ctrl+P`
+      </Step>
+      <Step title="Paste the install command">
+        Type or paste the following command into the Quick Open input and press `Enter`:
+
+        ```bash
+        ext install bastndev.f1
+        ```
+      </Step>
+      <Step title="Wait for installation">
+        VS Code downloads and installs the extension automatically. A notification will confirm when the installation is complete.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Extensions View">
+    You can also find and install F1 through the graphical Extensions view.
+
+    <Steps>
+      <Step title="Open the Extensions view">
+        Press `Ctrl+Shift+X` on Windows/Linux or `⌘+Shift+X` on macOS to open the Extensions panel in the Activity Bar.
+      </Step>
+      <Step title="Search for F1">
+        Type **F1** in the search box. Look for the extension published by **bastndev** to distinguish it from other results.
+      </Step>
+      <Step title="Click Install">
+        Click the **Install** button on the F1 extension card. VS Code installs it immediately — no reload is required.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Verify the Installation
+
+Once F1 is installed, confirm it is working:
+
+<Steps>
+  <Step title="Press F1">
+    Press the `F1` key in any VS Code window. The **CLI Hub** panel opens at the bottom of the editor.
+  </Step>
+  <Step title="Check the panel title">
+    The bottom panel should show a **CLI Hub** tab. You will see the agent launcher ready to accept input.
+  </Step>
+  <Step title="Open My Skills">
+    Press `Ctrl+3` (all platforms) to switch focus to the **My Skills** panel in the Activity Bar. Both panels appearing confirms the extension is fully active.
+  </Step>
+</Steps>
+
+<Note>
+  F1 auto-activates when VS Code starts — no manual activation command, configuration file, or workspace setting is required. The CLI Hub and My Skills panels are available immediately in every workspace.
+</Note>
+
+## Optional Companion: Lynx Keymap Pro
+
+Two of F1's shortcuts — `Alt+E` (Focus CLI Panel) and `Ctrl+3` (Focus Skills) — require the [Lynx Keymap Pro](https://open-vsx.org/extension/bastndev/Lynx-Keymap) companion extension to be enabled. The core `F1` key, `Ctrl+\`` (maximize/minimize panel), and all in-panel shortcuts work without it.
+
+<Tip>
+  Install **Lynx Keymap Pro** (`bastndev.lynx-keymap`) alongside F1 to unlock the full keyboard shortcut set, including `Alt+E` for quick CLI panel focus and unified shortcut conventions across all your code editors.
+</Tip>
+
+## Complementary Extensions
+
+F1 works best alongside the other extensions in the `bastndev` ecosystem:
+
+| Extension | Purpose |
+|-----------|---------|
+| [Lynx Keymap Pro](https://github.com/bastndev/Lynx-Keymap-Pro) | Unlocks `Alt+E` and `Ctrl+3` shortcuts; standardizes keymaps across editors |
+| [Lynx Theme Pro](https://github.com/bastndev/Lynx-Theme) | Six professionally tuned themes (Dark, Light, Night, Ghibli, Coffee, Kiro) with matching icons |
+| [ATM](https://github.com/bastndev/atm) | Adds Error Lens, Git Blame, Env Protection, and code screenshots |
+
+<Warning>
+  If `F1` normally triggers VS Code's built-in command palette, F1 (the extension) overrides that binding with `f1.myCli.smartFocus` to open the CLI Hub panel instead. You can still reach the command palette via `Ctrl+Shift+P` (Windows/Linux) or `⌘+Shift+P` (macOS).
+</Warning>

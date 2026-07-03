@@ -1,72 +1,76 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "F1 — AI CLI Hub",
+  "theme": "luma",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#040404"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
+  "favicon": "https://icons.duckduckgo.com/ip3/open-vsx.org.ico",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://media.brand.dev/dae8789e-5fc2-425d-8860-cedca10624aa.svg",
+    "dark": "https://media.brand.dev/dae8789e-5fc2-425d-8860-cedca10624aa.svg"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/bastndev/f1"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/bastndev/f1"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "CLI Hub",
+            "pages": [
+              "cli-hub/overview",
+              "cli-hub/agents",
+              "cli-hub/prompt-composer",
+              "cli-hub/tools"
+            ]
+          },
+          {
+            "group": "My Skills",
+            "pages": [
+              "my-skills/overview",
+              "my-skills/install-skills",
+              "my-skills/create-skills",
+              "my-skills/local-skills"
+            ]
+          },
+          {
+            "group": "Smart + Skills & My Memory",
+            "pages": [
+              "smart-memory/overview",
+              "smart-memory/my-memory",
+              "smart-memory/smart-skills"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/keybindings",
+              "reference/localization",
+              "reference/companion-extensions",
+              "reference/changelog"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

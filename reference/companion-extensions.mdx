@@ -1,0 +1,89 @@
+---
+title: "Companion Extensions for F1"
+sidebarTitle: "Companion Extensions"
+description: "Three companion VS Code extensions complement F1: Lynx Theme Pro for themes and icons, Lynx Keymap Pro for unified shortcuts, and ATM for Error Lens, Git Blame, and more."
+---
+
+F1 works as a fully standalone extension — you can launch agents, manage skills, and compose prompts without installing anything else. That said, three companion extensions from the same author fill in the gaps around visual polish, keyboard ergonomics, and editor quality-of-life. Together they form the complete setup the extension was designed around.
+
+<Note>
+  **Lynx Keymap Pro** is optional but strongly recommended if you want the full
+  shortcut experience. The `Alt+E` (Focus CLI Panel) and `Alt+CapsLock` (Side
+  Panel toggle) keybindings require it. Without it, pressing `Alt+CapsLock`
+  shows an in-editor prompt offering to install Lynx Keymap automatically.
+</Note>
+
+## The Companion Extensions
+
+<CardGroup cols={1}>
+  <Card title="Lynx Theme Pro" icon="palette">
+    **Extension ID:** `bastndev.lynx-theme`
+
+    A professional theming extension that ships **six carefully crafted themes** — Dark, Light, Night, Ghibli, Coffee, and Kiro — each optimized for a comfortable long-session visual experience. Lynx Theme Pro also includes an integrated icon pack so your file explorer icons stay consistent across all six themes.
+
+    **What's included:**
+    - Six complete colour themes: Dark · Light · Night · Ghibli · Coffee · Kiro
+    - Integrated icon pack matched to each theme
+    - Optimised contrast ratios for extended coding sessions
+
+    **Marketplace:** `open-vsx.org/extension/bastndev/lynx-theme`
+  </Card>
+
+  <Card title="Lynx Keymap Pro" icon="keyboard">
+    **Extension ID:** `bastndev.lynx-keymap`
+
+    Standardizes keyboard shortcuts across VS Code, Cursor, and other compatible editors, giving you instant access to any functionality with a single key combination. Lynx Keymap Pro is **required** for the `Alt+E` and `Alt+CapsLock` shortcuts in F1, and now includes optimized bindings for **75% keyboards**.
+
+    **What's included:**
+    - Unified shortcut layer across VS Code, Cursor, and more
+    - `Alt+E` — Focus CLI Panel (used by F1)
+    - `Alt+CapsLock` — Toggle Side Panel (used by F1)
+    - Panel navigation chords: `Alt+E/R/W/Q` for CLI Hub, GitLab, Terminal, Debug REPL
+    - Shortcuts for 75% keyboards
+    - Optimized shortcuts for Claude, Cursor, Copilot and other AI tools
+
+    **Marketplace:** `open-vsx.org/extension/bastndev/lynx-keymap`
+  </Card>
+
+  <Card title="ATM" icon="wrench">
+    **Extension ID:** `bastndev.atm`
+
+    An all-in-one editor toolkit that supercharges your workflow with essential quality-of-life features across major editors. ATM bundles several high-value utilities into a single lightweight extension.
+
+    **What's included:**
+    - **Error Lens** — inline error and warning highlighting
+    - **Git Blame** — per-line authorship annotations
+    - **Env Protection** — guards against accidentally committing secrets
+    - **Code Screenshots** — capture and share styled code snippets
+
+    **Marketplace:** `open-vsx.org/extension/bastndev/atm`
+  </Card>
+</CardGroup>
+
+## Installing Companion Extensions
+
+You can install any companion extension via the Quick Open command palette.
+
+<Steps>
+  <Step title="Open Quick Open">
+    Press `Ctrl+P` (Windows/Linux) or `⌘P` (macOS) to open Quick Open.
+  </Step>
+  <Step title="Paste the install command">
+    Type or paste one of the following commands and press `Enter`:
+
+    ```bash
+    ext install bastndev.lynx-theme
+    ```
+
+    ```bash
+    ext install bastndev.lynx-keymap
+    ```
+
+    ```bash
+    ext install bastndev.atm
+    ```
+  </Step>
+  <Step title="Reload if prompted">
+    Some extensions require a window reload to take full effect. Click **Reload Window** in the notification that appears, or run **Developer: Reload Window** from the Command Palette.
+  </Step>
+</Steps>

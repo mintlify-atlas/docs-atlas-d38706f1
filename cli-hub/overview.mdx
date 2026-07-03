@@ -1,0 +1,71 @@
+---
+title: "CLI Hub: Manage AI Agents in VS Code"
+sidebarTitle: "Overview"
+description: "The CLI Hub runs any AI coding agent in an embedded xterm.js terminal inside VS Code. Switch between multiple sessions instantly and access built-in tools with a single keystroke."
+---
+
+The CLI Hub is the bottom-panel webview (`myCliContainer`) that hosts fully-functional embedded terminals directly inside VS Code. Each terminal runs a real AI coding agent process — Claude Code, Codex, Cursor, and more — rendered by xterm.js. You never leave the editor to interact with your agents, and every session persists independently so you can run multiple agents side-by-side on the same codebase.
+
+## Opening CLI Hub
+
+Press `F1` (keybinding: `f1.myCli.smartFocus`) to open and focus the CLI Hub panel at any time. If the panel is already visible, `F1` moves keyboard focus directly into the active terminal so you can start typing immediately.
+
+<Note>
+  CLI Hub uses **xterm.js v6** with the `xterm-addon-fit` addon for terminal rendering. The fit addon automatically resizes each terminal's column and row dimensions whenever the panel is resized, keeping the PTY and the display in sync.
+</Note>
+
+## Managing Sessions
+
+CLI Hub supports multiple concurrent agent sessions in a single panel. Each session is an independent terminal with its own scrollback buffer — switching sessions is instant because the content is retained in memory.
+
+| Action | Shortcut |
+|--------|----------|
+| Create a new session | `Alt++` |
+| Close the active session | `Alt+-` |
+| Switch to the next session | `Tab` |
+| Switch to the previous session | `Shift+Tab` |
+| Open the CLI selector | `CapsLock` |
+| Jump directly to agent 1–9 | `1` – `9` |
+
+When you close the last remaining session, the panel returns to the launcher so you can pick a new agent.
+
+## Architecture
+
+Sessions run via **node-pty** inside a dedicated `pty-host.js` process that is spawned with system Node rather than Electron-as-Node. This separation is intentional: `node-pty` is a native binding compiled against a specific Node ABI, and running it inside Electron's bundled runtime causes silent segfaults. The pty-host communicates with the extension host over an IPC channel, forwarding terminal output back to the xterm.js canvas in the webview.
+
+```text
+Extension Host (Node)
+  └── CliSessionManager
+        └── spawns pty-host.js (system Node)
+              └── node-pty  →  IPC  →  CliSessionManager
+                                             └── postMessage → xterm.js (webview)
+```
+
+## Built-in Tools
+
+Five tools are available directly inside the CLI Hub panel, each mapped to a keyboard shortcut:
+
+| Tool | Shortcut | Purpose |
+|------|----------|---------|
+| **Prompt Composer** | `Shift+F1` | Write rich prompts with `@`-file mentions, image paste, live spellcheck, and auto-translation |
+| **Translator** | `Shift+F2` | Translate any terminal text selection inline |
+| **Status / Use** | `Shift+F3` | Per-agent usage and status view |
+| **Keymaps** | `Shift+F4` | In-panel keyboard shortcut reference for the active CLI |
+| **Commands** | `Alt+F1` | Searchable slash-command palette for the active agent |
+
+## Explore CLI Hub
+
+<CardGroup cols={2}>
+  <Card title="Agents" icon="robot" href="/cli-hub/agents">
+    Browse the 9 built-in agents, their commands and slugs, fuzzy aliases, and how to launch any custom CLI.
+  </Card>
+  <Card title="Prompt Composer" icon="pen-to-square" href="/cli-hub/prompt-composer">
+    Write better prompts with file mentions, image paste, live spellcheck in 4 languages, and auto-translation.
+  </Card>
+  <Card title="Tools" icon="wrench" href="/cli-hub/tools">
+    Translator, Status/Use, Keymaps, Commands palette, and Voice read-aloud — all built into every session.
+  </Card>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Install F1 and launch your first AI agent session in under a minute.
+  </Card>
+</CardGroup>

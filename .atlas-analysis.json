@@ -1,0 +1,91 @@
+{
+  "projectType": "frontend",
+  "projectName": "F1 — AI CLI Hub",
+  "projectDescription": "A VS Code extension that turns the editor into a unified hub for launching and managing AI coding agents (Claude Code, Codex, Copilot, Cursor, and more) with embedded terminals, a skills marketplace, and project-context memory.",
+  "theme": "luma",
+  "primaryColor": "#040404",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "CLI Hub",
+            "pages": [
+              "cli-hub/overview",
+              "cli-hub/agents",
+              "cli-hub/prompt-composer",
+              "cli-hub/tools"
+            ]
+          },
+          {
+            "group": "My Skills",
+            "pages": [
+              "my-skills/overview",
+              "my-skills/install-skills",
+              "my-skills/create-skills",
+              "my-skills/local-skills"
+            ]
+          },
+          {
+            "group": "Smart + Skills & My Memory",
+            "pages": [
+              "smart-memory/overview",
+              "smart-memory/my-memory",
+              "smart-memory/smart-skills"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/keybindings",
+              "reference/localization",
+              "reference/companion-extensions",
+              "reference/changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "9 built-in AI coding agents (Claude Code, Codex, Copilot, Cursor, Kiro, Grok, Antigravity, Kilo Code, OpenCode) plus Custom CLI",
+    "Embedded xterm.js terminals with multi-session tab management",
+    "Smart Prompt Composer with @-file mentions, image paste, live spellcheck, and auto-translate to English",
+    "Skills Marketplace: install from All-time, Trending, Flame, and Official sources",
+    "Skill generators for AGENTS.md, CLAUDE.md, and DESIGN.md",
+    "My Memory engine: writes a .f1/ project map so every agent starts with shared context",
+    "Smart + Skills: one-click launch that primes an agent with a code graph and built-in rules",
+    "Built-in tools: Prompt, Translator, Status/Use, Keymaps, Commands palette",
+    "Voice read-aloud and finish-ding audio cue",
+    "12-locale UI (en, es, de, fr, ja, ko, pt-br, ru, vi, hi, ar, zh-cn)"
+  ],
+  "publicApiSurface": [
+    "f1.myCli.smartFocus — Focus CLI Hub (F1 keybinding)",
+    "f1.myCli.openTutorial — Open in-editor CLI Hub tutorial",
+    "f1.lynxKeymap.prompt — Install Lynx Keymap prompt (Alt+CapsLock)",
+    "f1.mySkills.openCreate — Open Skills create view",
+    "f1.mySkills.goCreate — Switch to Create tab (Alt+1)",
+    "f1.mySkills.goInstall — Switch to Install tab (Alt+2)",
+    "f1.mySkills.goLocal — Switch to Local tab (Alt+3)",
+    "myskills-panel.focus — Focus My Skills panel (Ctrl+3)",
+    "cliAgents registry (src/my-cli/shared/agents.ts) — OpenCode, Claude Code, Codex CLI, Antigravity CLI, Kiro CLI, Cursor, Grok, Kilo Code, Copilot CLI",
+    "MemoryService.onLaunch(root, slug) — prepare .f1/ context before a session",
+    "MemoryService.writeRules(root, content) — write smart-rules.md into .f1/",
+    "MemoryService.cleanup(root) — remove .f1/ and managed instruction blocks",
+    "SmartService.prepareContext(root, agentSlug) — build project map + instruction files",
+    "SmartService.buildGraph(root, signal?) — run graphify to produce GRAPH_REPORT.md",
+    "SmartService.composePrompt(hasGraph) — compose the priming prompt for the agent",
+    "SmartService.cleanup(root) — remove .f1/ and graphify-out/ after agent is primed"
+  ]
+}

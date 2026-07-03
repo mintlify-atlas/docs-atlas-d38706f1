@@ -1,0 +1,104 @@
+---
+title: "Create Custom Skills with Guided Generators"
+sidebarTitle: "Create Skills"
+description: "Generate AGENTS.md, CLAUDE.md, and DESIGN.md skill files with F1's guided creation wizards — choose from 8 technology categories and let F1 scaffold the right context file."
+---
+
+The Create tab lets you generate skill files that are tailored to your project. F1 inspects your workspace — reading `package.json`, detecting frameworks, scanning scripts, and finding existing instruction files — then produces a ready-to-use Markdown file. You can also describe your project in plain language and let F1 search the marketplace for matching skills to install.
+
+## Navigating to the Create tab
+
+Press **`Alt+1`** while the My Skills panel is focused, or run the command `f1.mySkills.goCreate` from the Command Palette.
+
+## The three skill file types
+
+F1 can generate three distinct skill files. Each targets a different agent or purpose.
+
+<CardGroup cols={3}>
+  <Card title="AGENTS.md" icon="robot">
+    Repository-wide instructions for OpenAI Codex and any agent that follows the `AGENTS.md` convention. Contains package manager, commands, architecture, conventions, and boundaries detected from the workspace.
+  </Card>
+  <Card title="CLAUDE.md" icon="message-bot">
+    Instructions for Claude Code. If `AGENTS.md` already exists, the generated `CLAUDE.md` references it with `@AGENTS.md` and adds only Claude-specific workflow notes, keeping duplication minimal.
+  </Card>
+  <Card title="DESIGN.md" icon="palette">
+    Design-system and UI guidelines for design-aware agents. Built through a separate wizard that asks you to choose a color palette, typography, and visual style for your product.
+  </Card>
+</CardGroup>
+
+## The 8 project categories
+
+When creating a skill through the chat-create flow, F1 maps your project to one of eight categories. Each category has its own set of technology options and search signals.
+
+| # | ID | Label | Icon |
+|---|-----|-------|------|
+| 1 | `web` | Web | 🌐 |
+| 2 | `mobile` | Mobile | 📱 |
+| 3 | `backend` | Backend | ⚙️ |
+| 4 | `ui-ux` | UI/UX | ✨ |
+| 5 | `ai` | AI | 🤖 |
+| 6 | `testing` | Testing | 🧪 |
+| 7 | `security` | Security | 🔒 |
+| 8 | `database` | Database | ◫ |
+
+## Creation flows
+
+### Guided file generation (`AGENTS.md` and `CLAUDE.md`)
+
+F1 uses a workspace inspector to gather context — detected frameworks, package manager, `package.json` metadata, TypeScript config, build entry points, test setup, and VS Code task/launch configs — before writing the file.
+
+<Steps>
+  <Step title="Open the Create tab">
+    Press `Alt+1` or run `f1.mySkills.goCreate`. The tab shows buttons for each file type that does not yet exist in your workspace.
+  </Step>
+  <Step title="Choose a file type">
+    Click **AGENTS.md** or **CLAUDE.md**. F1 checks whether the file already exists and shows an error if it does, preventing accidental overwrites.
+  </Step>
+  <Step title="Wait for generation">
+    F1 inspects the workspace and generates the Markdown. A minimum 1200 ms loading state ensures the UI feedback is readable before the result appears.
+  </Step>
+  <Step title="Review the result">
+    The file is written to your workspace root. The Local tab refreshes automatically, and you can open the file directly from there or via the standard VS Code file explorer.
+  </Step>
+</Steps>
+
+### Chat-create flow
+
+The chat-create flow lets you describe your project in natural language. F1 searches the marketplace for matching skills and can also generate a boilerplate skill file scoped to a specific category and target folder.
+
+<Steps>
+  <Step title="Type a description">
+    Enter a description of your project or the kind of skill you need (for example, "React app with Tailwind and Vitest"). F1 pre-warms search in the background while you type.
+  </Step>
+  <Step title="Review search recommendations">
+    F1 returns matching technologies, combos, and marketplace skill recommendations ranked by relevance. A preview of top technologies appears immediately; full results load shortly after.
+  </Step>
+  <Step title="Choose a target">
+    Select whether the skill should be created in `.agents/skills/` (recommended, for Codex-compatible agents) or `.claude/skills/` (for Claude Code).
+  </Step>
+  <Step title="Generate the skill">
+    Confirm the name, category, and description. F1 creates the skill folder with a `SKILL.md` manifest and any supporting files, then fires a skills-change event so the Local tab refreshes.
+  </Step>
+</Steps>
+
+### Fast templates
+
+Fast templates skip the search step and generate a skill directly from a selected category. F1 translates your project name and description to English if needed before passing them to the generator, ensuring consistent output regardless of input language.
+
+### DESIGN.md wizard
+
+The DESIGN.md wizard is a separate flow that asks three questions:
+
+1. **Color** — pick a color palette (or skip).
+2. **Typography** — pick a type scale (or skip).
+3. **Style** — pick a visual style (or skip).
+
+At least one of the three must be selected. F1 combines your choices with the workspace name to produce a `DESIGN.md` tailored to your product. If `DESIGN.md` already exists you will be asked whether to overwrite it.
+
+## Description enhancement
+
+Before generating a skill in the chat-create flow, F1 can improve a non-English description by translating it to English. The translated query is used for both marketplace search and skill generation, so you can describe your project in any language and still get accurate results.
+
+<Note>
+  All three skill file types (`AGENTS.md`, `CLAUDE.md`, `DESIGN.md`) are tracked by F1's file watcher. If you edit or delete them manually, the Create tab button states and the Local tab list update automatically.
+</Note>
