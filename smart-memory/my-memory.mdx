@@ -1,7 +1,7 @@
 ---
-title: "My Memory: Lightweight Project Map for AI Context"
+title: "My Memory: Lightweight Project Map for AI Agent Context"
 sidebarTitle: "My Memory"
-description: "My Memory builds a .f1/ project map with a structural file tree, writes it to AGENTS.md and CLAUDE.md, and keeps it fresh — saving tokens on every agent launch."
+description: "My Memory builds a .f1/ project map from a fast filesystem scan and syncs it into AGENTS.md so every agent launch starts with your full project context."
 ---
 
 My Memory is F1's built-in project context engine. Before a CLI session starts, it scans your workspace with a fast `fs` pass, writes a structural summary into a `.f1/` directory, and updates your agent instruction files (`AGENTS.md` and `CLAUDE.md`) so the agent reads the map automatically at the start of every session. The entire process is pure TypeScript — no Python, no LLM, no network — so it is always fast and never blocks a launch.

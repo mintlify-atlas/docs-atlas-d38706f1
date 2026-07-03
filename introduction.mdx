@@ -1,7 +1,7 @@
 ---
-title: "F1: The AI CLI Hub for VS Code"
+title: "F1: The VS Code Extension for AI Coding Agent Hubs"
 sidebarTitle: "Introduction"
-description: "F1 is a VS Code extension that unifies AI coding agents — Claude Code, Codex, Copilot, Cursor, and 5 more — in one panel with embedded terminals, a skills marketplace, and project memory."
+description: "F1 unifies 9 AI coding agents in one VS Code panel with embedded terminals, a skills marketplace, and project memory — no manual context-pasting needed."
 ---
 
 F1 (extension ID `bastndev.f1`) transforms VS Code into a unified hub for AI coding agents. Instead of switching between different terminals, configurations, and contexts for each AI tool you use, F1 brings Claude Code, Codex CLI, Copilot, Cursor, Kiro, Grok, Kilo Code, OpenCode, and Antigravity into one bottom panel — each running in its own embedded xterm.js terminal, all reachable with a single keystroke.
@@ -48,6 +48,16 @@ Alongside every terminal session, F1 provides a set of panel tools accessible vi
 - **Status / Use** (`Shift+F3`) — per-CLI usage and status view.
 - **Keymaps** (`Shift+F4`) — keyboard shortcut reference for the active agent.
 - **Commands** (`Alt+F1`) — searchable slash-command palette for the active agent.
+
+## VS Code Commands
+
+F1 contributes the following commands to the VS Code command palette (`Ctrl+Shift+P` / `⌘+Shift+P`):
+
+| Command ID | Title | Default Keybinding |
+|------------|-------|--------------------|
+| `f1.myCli.smartFocus` | Focus CLI Hub | `F1` |
+| `f1.myCli.openTutorial` | Open CLI Hub Tutorial | — |
+| `f1.lynxKeymap.prompt` | Install Lynx Keymap | `Alt+CapsLock` |
 
 ## Who F1 Is For
 

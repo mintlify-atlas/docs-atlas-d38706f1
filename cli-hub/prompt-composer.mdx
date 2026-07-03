@@ -1,7 +1,7 @@
 ---
-title: "Smart Prompt Composer for AI Agents"
+title: "Prompt Composer: Write Rich Prompts for CLI Hub Agents"
 sidebarTitle: "Prompt Composer"
-description: "The Prompt Composer lets you write rich prompts with @-file mentions, image paste, live spellcheck in 4 languages, and automatic source-to-English translation before sending."
+description: "Write rich CLI prompts with @-file mentions, image paste, spellcheck in four languages, and auto translation to English before sending to any agent."
 ---
 
 The Prompt Composer is an in-panel overlay that gives you a rich text editor for crafting prompts before they reach the active agent. Instead of typing directly into the terminal, you compose in the overlay where you have access to file mentions, image attachments, live spellcheck, skill chips, and automatic translation — then send everything to the CLI in one keystroke. The composer integrates tightly with the host via message passing: spellcheck runs on the host dictionary, translations are fetched through the host network layer, and file paths are resolved against the open workspace.
@@ -13,7 +13,7 @@ The Prompt Composer is an in-panel overlay that gives you a rich text editor for
 | Open / close the Prompt Composer | `Shift+F1` |
 | Toggle the composer (alternate binding) | `Ctrl+Space` |
 | Execute the prompt and send to the CLI | `Ctrl+Enter` (`⌘+Enter` on macOS) |
-| Navigate to the previous prompt in history | `Shift+Tab` |
+| Recall previous prompt from history | `↑` (ArrowUp in an empty textarea) |
 
 <Note>
   `Ctrl+Space` (the toggle binding) opens the composer if it is closed and closes it if it is open — useful when you want a quick dismiss without reaching for `Shift+F1` again.
@@ -78,6 +78,6 @@ If one provider is rate-limited, the other is tried automatically. A 2-minute co
 
 Skills from the My Skills panel can be attached to a prompt to prepend structured context — such as an `AGENTS.md` instruction file or a custom workflow description — before the prompt text reaches the agent. Select skills in the My Skills panel and they appear as chips in the composer. The host resolves each skill's content via `workspace.listSkills` and prepends it when the prompt is prepared.
 
-## Session History
+## Prompt History
 
-Press `Shift+Tab` inside the composer to navigate back through previously sent prompts. This lets you recall and re-edit earlier prompts without retyping them.
+Press `↑` (ArrowUp) in an empty textarea to recall the most recently sent prompt. Pressing `↑` again steps further back through history (up to 20 entries per agent, persisted in localStorage). Press `↓` to walk forward again — past the newest entry the textarea clears. Any edit exits browsing mode, so the arrow keys go back to moving the caret normally.

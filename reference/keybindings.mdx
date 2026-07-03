@@ -1,7 +1,7 @@
 ---
 title: "F1 Keyboard Shortcuts Reference"
 sidebarTitle: "Keybindings"
-description: "Complete keyboard shortcut reference for F1's CLI Hub and My Skills panels — covering focus, navigation, sessions, tools, and agent selection on macOS, Windows, and Linux."
+description: "All keyboard shortcuts for the F1 extension — global bindings, CLI Hub tools, session management, agent selection, and My Skills panel navigation."
 ---
 
 F1 registers keyboard shortcuts at two levels: **global** shortcuts that work anywhere in VS Code and launch or focus the extension's panels, and **panel-local** shortcuts that are active only when the CLI Hub or My Skills panel has focus. The tables below are organized by context and cover every binding contributed via `package.json` `contributes.keybindings` plus the in-panel keybindings documented in the README.
@@ -22,7 +22,7 @@ These shortcuts work from any context inside VS Code — you do not need the CLI
     | Shortcut | Action |
     | :------- | :----- |
     | `F1` | Focus the CLI Hub panel |
-    | `⌘ + 3` | Focus My Skills panel |
+    | `Ctrl + 3` | Focus My Skills panel |
     | `` ⌘ + ` `` | Maximize / Minimize the bottom panel |
     | `Alt + E` | Focus CLI Panel *(requires Lynx Keymap Pro)* |
     | `Alt + CapsLock` | Toggle Side Panel (R/L) *(requires Lynx Keymap Pro)* |
@@ -46,6 +46,13 @@ These shortcuts work from any context inside VS Code — you do not need the CLI
     | `Alt + CapsLock` | Toggle Side Panel (R/L) *(requires Lynx Keymap Pro)* |
   </Tab>
 </Tabs>
+
+<Note>
+  `Alt+F1` is registered in `package.json` as a **removal** of VS Code's
+  default `editor.action.accessibilityHelp` binding. This frees the key so the
+  CLI Hub can use it for the Commands (slash-command palette) tool without
+  conflicting with the editor's built-in accessibility shortcut.
+</Note>
 
 ## CLI Hub Panel Shortcuts
 

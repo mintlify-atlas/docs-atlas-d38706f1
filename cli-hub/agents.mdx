@@ -1,7 +1,7 @@
 ---
-title: "Built-in AI Agents and Custom CLI Support"
+title: "F1 CLI Hub: Built-in AI Agents and Custom CLI Support"
 sidebarTitle: "Agents"
-description: "F1 ships with 9 built-in AI coding agents and supports any custom CLI command. Each agent has its own slug, slash-command palette, and session resume support."
+description: "F1 ships 9 built-in AI coding agents with fuzzy aliases, model commands, and resume shortcuts, plus a Custom CLI option for any PATH-installed tool."
 ---
 
 The agents registry (`src/my-cli/shared/agents.ts`) is the single source of truth for every CLI the hub can launch. Each entry defines the executable command, a stable `slug` used for CSS theming and model detection via `data-agent`, a list of fuzzy-search aliases for the launcher, and the slash commands that open the agent's native model picker and session history. Adding a new built-in agent requires only one entry in this file, a corresponding SVG icon, and an optional installer entry.
@@ -17,10 +17,14 @@ F1 ships with 9 pre-configured agents that are selectable from the launcher with
 | Codex CLI | `codex` | `codex` | `/model` | `/resume` |
 | Antigravity CLI | `agy` | `antigravity` | `/model` | `/resume` |
 | Kiro CLI | `kiro-cli` | `kiro` | `/model` | `/chat` |
-| Cursor | `cursor agent` | `cursor` | `/model` | `/resume` |
+| Cursor | `cursor` | `cursor` | `/model` | `/resume` |
 | Grok | `grok` | `grok` | `/model` | `/resume` |
 | Kilo Code | `kilo` | `kilocode` | `/models` | `/sessions` |
 | Copilot CLI | `copilot` | `copilot` | `/model` | `/resume` |
+
+<Note>
+  Cursor is launched as `cursor agent` — the `agent` argument is passed automatically from the registry (`args: ['agent']`). The **Command** column above shows the binary name only.
+</Note>
 
 ## Fuzzy-Search Aliases
 
@@ -56,7 +60,7 @@ Before launching any agent, the extension checks whether the CLI is installed an
 }
 ```
 
-Agents without a dedicated installer entry (such as Grok) still benefit from the `commandExists` check — if the binary is missing from PATH, the launch is blocked with a clear error message rather than failing silently inside the terminal.
+All 9 built-in agents have installer entries. In every case, if the binary is missing from PATH, the launch is blocked with a clear error message rather than failing silently inside the terminal.
 
 ## Switching Agents
 

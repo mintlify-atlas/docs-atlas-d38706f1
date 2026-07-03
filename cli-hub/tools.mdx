@@ -1,7 +1,7 @@
 ---
 title: "Built-in Tools: Translator, Voice, Commands, and More"
 sidebarTitle: "Tools"
-description: "F1 ships five built-in tools alongside every CLI session: Translator, Status/Use, Keymaps reference, slash-Commands palette, and Voice read-aloud with a finish-ding cue."
+description: "F1 includes five built-in tools in every CLI session: Translator, Status/Use, Keymaps, Commands palette, and Voice read-aloud with a finish-ding cue."
 ---
 
 Every CLI Hub session ships with five tools docked into the right side of the panel. Each tool is toggled by a dedicated keyboard shortcut — no mouse required — and closes automatically when you refocus the terminal. The tools share the panel's full height so they never obscure the terminal content; they slide in as an overlay alongside the active xterm.js canvas.
@@ -20,7 +20,7 @@ Open it with `Shift+F1` and send the composed prompt to the active CLI with `Ctr
 
 The Translator lets you translate any text from the terminal session inline, without leaving the panel. Select output text from the terminal and press `Shift+F2` to open the modal; the selection is pre-populated and translation begins immediately.
 
-Translation is powered by the `fixnow` package and the same two-provider pipeline used by the Prompt Composer:
+Translation uses the same two-provider pipeline as the Prompt Composer (`host-prompt-translator.ts`):
 
 - **MyMemory** — primary provider for short selections
 - **Google Translate (unofficial)** — automatic fallback, preferred for longer selections

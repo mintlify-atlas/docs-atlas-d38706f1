@@ -1,7 +1,7 @@
 ---
 title: "Smart + Skills and My Memory: Project Context for AI Agents"
 sidebarTitle: "Overview"
-description: "Smart + Skills and My Memory give every AI agent instant access to your project's structure, rules, and context — so agents start oriented and ready to work without manual setup."
+description: "Smart + Skills and My Memory give every AI agent instant project context — structure, rules, and a map — so agents start oriented and ready."
 ---
 
 Every time you start a new agent session, the agent starts cold. It has no idea which folders matter, what conventions the codebase follows, or what rules you want it to obey — so you spend the first few exchanges re-explaining context that hasn't changed since yesterday. F1 solves this with a two-layer context system that writes your project's structure and working rules into the workspace before the agent even sees your first message.
@@ -15,10 +15,10 @@ AI agents have no persistent memory between sessions. Each launch is a blank sla
 F1 ships two complementary systems that work together to fix cold starts.
 
 <CardGroup cols={2}>
-  <Card title="My Memory" icon="brain" href="/smart-memory/my-memory">
+  <Card title="My Memory" icon="brain" href="smart-memory/my-memory">
     A lightweight, pure-TypeScript engine that scans your workspace and writes a `.f1/` project map — a structural picture of your project that any agent can read instantly. No API keys, no LLM calls, no network traffic. Just a fast filesystem scan that runs before launch.
   </Card>
-  <Card title="Smart + Skills" icon="bolt" href="/smart-memory/smart-skills">
+  <Card title="Smart + Skills" icon="bolt" href="smart-memory/smart-skills">
     A one-click launch mode that wraps My Memory and adds two more layers: a graphify code graph of your project and a set of built-in working rules written to `.f1/smart-rules.md`. F1 then types a priming prompt into the agent's terminal so it actively reads everything before replying.
   </Card>
 </CardGroup>
@@ -43,7 +43,7 @@ export class SmartService {
 
 When Smart + Skills is enabled, the agent's very first reply — before you've typed a single task — is:
 
-```
+```text
 I am ready for work ✅
 ```
 
